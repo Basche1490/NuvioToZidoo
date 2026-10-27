@@ -24,6 +24,26 @@ player and watches it through the Zidoo's built-in control API.
 Nuvio itself is not modified, so Nuvio keeps updating itself as normal and keeps
 your account, addons, Trakt and everything else.
 
+## Living alongside PlexToZidoo
+
+Nuvio To Zidoo is meant to be the one app you pick in Android's "Open with" box,
+for Nuvio and Plex alike:
+
+- **Videos from Nuvio** play here, with resume, skipping and Up Next.
+- **Videos from any other app** (the Plex app with *Use external player*, or
+  anything else that uses "Open with") are passed to
+  [PlexToZidoo](https://github.com/bowlingbeeg/PlexToZidoo) exactly as they
+  arrived, and the app that sent them gets PlexToZidoo's answer back. PlexToZidoo
+  then does what it always did: Plex progress, path substitutions and so on.
+- **Apps that open PlexToZidoo by name**, such as ZDMC's Plex add-on and the Silo
+  Zidoo build, never come here and are not affected at all.
+
+This matters because an "Always" choice in the "Open with" box applies to every
+app that uses the box, not just the one you were in. With this, choosing
+Nuvio To Zidoo + Always is safe for Plex too. Keep PlexToZidoo installed; if it
+isn't, videos from other apps simply play here as well. *Settings → Advanced →
+Videos from other apps* can also keep them here.
+
 ## Install
 
 On the Zidoo, open the **Downloader** app and enter:
@@ -41,12 +61,14 @@ previous one.
    (Up Next still works when an episode plays to the very end).
 3. **Nuvio → Settings → Playback →** turn on *Auto-play next episode*.
 4. Play something in Nuvio. When Android asks which app to use, pick
-   **Nuvio To Zidoo** and choose **Always**.
+   **Nuvio To Zidoo** and choose **Always**. Videos from Plex and other apps
+   still go to PlexToZidoo (see above).
 5. **Zidoo Quick settings → Playback → Play mode →** Single file.
 
-If Android never asks and the Zidoo player opens directly, the Zidoo player is
-set as the default for videos: go to *Settings → Apps → (the Zidoo player app)
-→ Open by default → Clear defaults*, then play again.
+If Android never asks and another app opens directly (the Zidoo player, or
+PlexToZidoo if you once chose it with Always), that app is set as the default for
+videos: go to *Settings → Apps → (that app) → Open by default → Clear defaults*,
+then play again.
 
 The app's own screen (open **Nuvio To Zidoo** from the home screen) shows
 whether a Zidoo player was found, the same setup steps, and the settings below.
@@ -61,6 +83,7 @@ whether a Zidoo player was found, the same setup steps, and the settings below.
 | Up Next countdown | 10 seconds | How long the next episode waits, with Play now / Cancel. Off, 5, 10, 15, 20 or 30 s. |
 | Skip film credits | Off | Jumps to the end of a film at its credits (also skips post-credit scenes). |
 | Remember where I stopped | On | This app's own resume points, used when they are further along than Nuvio's. |
+| Videos from other apps | Send to PlexToZidoo | Where videos from apps other than Nuvio go. *Play here* plays them in the Zidoo player through this app instead. Without PlexToZidoo installed they always play here. |
 | Zidoo player | Automatic | Current Zidoo player if the firmware has it, otherwise the classic one. |
 | Wait for Nuvio before playing | Off | See "Episodes don't move on" below. |
 

@@ -12,6 +12,8 @@
     <queries>
         <package android:name="com.zidoo.player" />
         <package android:name="com.android.gallery3d" />
+        <!-- Videos from apps other than Nuvio are passed on to PlexToZidoo. -->
+        <package android:name="com.hpn789.plextozidoo" />
     </queries>
 
     <application

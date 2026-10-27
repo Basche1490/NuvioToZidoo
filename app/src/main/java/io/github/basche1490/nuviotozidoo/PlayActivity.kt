@@ -83,6 +83,8 @@ class PlayActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        settings = Settings(this)
+        if (savedInstanceState == null && forwardIfNotFromNuvio()) return
         setContentView(R.layout.activity_play)
         headlineView = findViewById(R.id.headline)
         titleView = findViewById(R.id.title)
@@ -93,7 +95,6 @@ class PlayActivity : Activity() {
         primaryButton = findViewById(R.id.primary_button)
         secondaryButton = findViewById(R.id.secondary_button)
 
-        settings = Settings(this)
         resumeStore = ResumeStore(this)
         sessionStore = ActiveSessionStore(this)
 
@@ -109,6 +110,52 @@ class PlayActivity : Activity() {
             return
         }
         begin(parsed)
+    }
+
+    // ------------------------------------------------------------ other apps
+
+    /**
+     * Passes a video that did not come from Nuvio to PlexToZidoo, exactly as it
+     * arrived, and closes. True when it was passed on. See [LaunchRouting].
+     */
+    private fun forwardIfNotFromNuvio(): Boolean {
+        val source = LaunchRouting.sourceApp(
+            callingPackage = callingPackage,
+            referrerPackage = LaunchRouting.referrerPackage(referrer?.toString()),
+            ownPackage = packageName,
+        )
+        val hasNuvioExtras = LaunchRouting.NUVIO_EXTRA_KEYS.any { intent?.hasExtra(it) == true }
+        val route = LaunchRouting.route(
+            sourceApp = source,
+            hasNuvioExtras = hasNuvioExtras,
+            plexToZidooInstalled = ZidooPlayerLauncher.isInstalled(this, PLEXTOZIDOO),
+            passOtherApps = settings.passOtherApps,
+        )
+        Log.i(TAG, "Opened by ${source ?: "an unnamed app"}: $route")
+        if (route != LaunchRoute.FORWARD_TO_PLEXTOZIDOO) return false
+
+        val forResult = callingActivity != null
+        val forwarded = Intent(intent).apply {
+            component = PLEXTOZIDOO
+            if (forResult) {
+                // Hand the caller's wait for a result to PlexToZidoo, as if it had opened it directly.
+                flags = flags and Intent.FLAG_ACTIVITY_NEW_TASK.inv()
+                addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
+            }
+        }
+        return try {
+            startActivity(forwarded)
+            finish()
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+            true
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "Could not pass the video to PlexToZidoo; playing it here", e)
+            false
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Could not pass the video to PlexToZidoo; playing it here", e)
+            false
+        }
     }
 
     private fun begin(parsed: NuvioIntent.Parsed) {
@@ -489,6 +536,9 @@ class PlayActivity : Activity() {
     companion object {
         private const val TAG = "NuvioToZidoo"
         private const val REQUEST_PLAYER = 9529
+
+        /** PlexToZidoo's player screen, which other apps' videos are passed to. */
+        val PLEXTOZIDOO = ComponentName(LaunchRouting.PLEXTOZIDOO_PACKAGE, "com.hpn789.plextozidoo.Play")
         private const val STATE_PLAYER_LAUNCHED = "player_launched"
 
         /** Longer than Nuvio's own Zidoo tracking waits for a player to appear (about 13 s). */

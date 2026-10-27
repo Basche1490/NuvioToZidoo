@@ -50,6 +50,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(KEY_HOLD_FOR_NUVIO, false)
         set(value) = prefs.edit().putBoolean(KEY_HOLD_FOR_NUVIO, value).apply()
 
+    /** Videos from apps other than Nuvio go to PlexToZidoo (when installed) instead of playing here. */
+    var passOtherApps: Boolean
+        get() = prefs.getBoolean(KEY_PASS_OTHER_APPS, true)
+        set(value) = prefs.edit().putBoolean(KEY_PASS_OTHER_APPS, value).apply()
+
     fun skipSettings(isEpisode: Boolean): SkipSettings = SkipSettings(
         skipIntro = skipIntro,
         skipRecap = skipRecap,
@@ -71,5 +76,6 @@ class Settings(context: Context) {
         private const val KEY_REMEMBER = "remember_positions"
         private const val KEY_PLAYER = "player"
         private const val KEY_HOLD_FOR_NUVIO = "hold_for_nuvio"
+        private const val KEY_PASS_OTHER_APPS = "pass_other_apps"
     }
 }

@@ -33,7 +33,15 @@
     <string name="status_classic_player">Zidoo player found (the classic one). Update the Zidoo firmware for the current player.</string>
     <string name="status_no_player">No Zidoo player found. This app only works on a Zidoo media player.</string>
     <string name="status_nuvio_tracks_zidoo">Nuvio recognises this box as a Zidoo and also follows the Zidoo player itself. If episodes don\'t move on to the next one after a pause, turn on \"Wait for Nuvio before playing\" below.</string>
-    <string name="setup_steps">1. In Nuvio: Settings → Playback → Player → External.\n2. In Nuvio, in the External Player section: turn on \"Send intro and outro timestamps\", so intros and credits can be found.\n3. In Nuvio: turn on \"Auto-play next episode\" for Up Next.\n4. Play something. When Android asks which app to use, pick Nuvio To Zidoo and choose Always.\n5. On the Zidoo: Quick settings → Playback → Play mode: Single file.</string>
+    <string name="setup_steps">1. In Nuvio: Settings → Playback → Player → External.\n2. In Nuvio, in the External Player section: turn on \"Send intro and outro timestamps\", so intros and credits can be found.\n3. In Nuvio: turn on \"Auto-play next episode\" for Up Next.\n4. Play something. When Android asks which app to use, pick Nuvio To Zidoo and choose Always. Videos from other apps, like Plex, still go to PlexToZidoo.\n5. On the Zidoo: Quick settings → Playback → Play mode: Single file.</string>
+
+    <string name="status_plextozidoo_passing">PlexToZidoo found: videos from other apps, like Plex, are passed to it unchanged. Only Nuvio\'s videos play here.</string>
+    <string name="status_plextozidoo_not_passing">PlexToZidoo found, but videos from other apps play here (see Advanced).</string>
+    <string name="status_plextozidoo_missing">PlexToZidoo isn\'t installed, so videos from other apps also play here.</string>
+    <string name="setting_other_apps">Videos from other apps</string>
+    <string name="setting_other_apps_desc">Where a video goes when it comes from an app other than Nuvio. Apps that open PlexToZidoo by name, like ZDMC or the Silo Zidoo build, never come here.</string>
+    <string name="value_other_apps_plextozidoo">Send to PlexToZidoo</string>
+    <string name="value_other_apps_here">Play here</string>
 
     <string name="setting_skip_intro">Skip intros</string>
     <string name="setting_skip_intro_desc">Jumps over the opening when Nuvio knows where it is.</string>

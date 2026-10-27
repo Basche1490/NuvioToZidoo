@@ -33,9 +33,19 @@ parts this app relies on; `.github/workflows/nuvio-check.yml` runs it weekly.
   app's later result. The "Wait for Nuvio before playing" setting avoids that by
   starting the Zidoo player after Nuvio's monitor gives up (~13 s).
 
+## Other apps and PlexToZidoo
+
+`LaunchRouting` decides who a launch came from (`callingPackage`, then the
+`android-app://` referrer; Nuvio's extras when Android names nobody). Nuvio
+(`com.nuvio.tv`, `com.nuvio.app`) is handled here; anything else is forwarded unchanged
+to PlexToZidoo (`com.hpn789.plextozidoo/.Play`) with `FLAG_ACTIVITY_FORWARD_RESULT`, so
+Joel can pick this app as the "Open with" Always choice without breaking the Plex app.
+Videos PlexToZidoo itself opens are never sent back to it. ZDMC and the Silo fork
+launch PlexToZidoo explicitly and never reach this app.
+
 ## Code map
 
-- `PlayActivity` — the external player: resume decision, countdown, launch, monitoring,
+- `PlayActivity` — the external player (forwards non-Nuvio launches first): resume decision, countdown, launch, monitoring,
   credits → Up Next, result to Nuvio.
 - `ZidooMonitor.kt` (`ZidooPlaybackMonitor`, `ResumeGuard`), `SkipPlanner.kt`,
   `PlaybackRules.kt` (resume, Up Next and result rules), `ZidooApi.kt`,

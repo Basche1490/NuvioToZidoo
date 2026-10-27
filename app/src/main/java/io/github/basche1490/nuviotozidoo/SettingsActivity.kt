@@ -46,6 +46,7 @@ class SettingsActivity : Activity() {
 
         section(R.string.section_status)
         info(playerStatus())
+        info(otherAppsStatus())
         if (ZidooPlayerLauncher.nuvioSeesZidoo()) info(getString(R.string.status_nuvio_tracks_zidoo))
 
         section(R.string.section_setup)
@@ -88,6 +89,12 @@ class SettingsActivity : Activity() {
         }
 
         section(R.string.section_advanced)
+        row(
+            "other_apps",
+            getString(R.string.setting_other_apps),
+            getString(if (settings.passOtherApps) R.string.value_other_apps_plextozidoo else R.string.value_other_apps_here),
+            getString(R.string.setting_other_apps_desc),
+        ) { settings.passOtherApps = !settings.passOtherApps }
         row("player", getString(R.string.setting_player), playerLabel(settings.player), getString(R.string.setting_player_desc)) {
             val values = PlayerChoice.entries
             settings.player = values[(settings.player.ordinal + 1) % values.size]
@@ -121,6 +128,17 @@ class SettingsActivity : Activity() {
                 newPlayer -> R.string.status_new_player
                 classic -> R.string.status_classic_player
                 else -> R.string.status_no_player
+            }
+        )
+    }
+
+    private fun otherAppsStatus(): String {
+        val installed = ZidooPlayerLauncher.isInstalled(this, PlayActivity.PLEXTOZIDOO)
+        return getString(
+            when {
+                !installed -> R.string.status_plextozidoo_missing
+                settings.passOtherApps -> R.string.status_plextozidoo_passing
+                else -> R.string.status_plextozidoo_not_passing
             }
         )
     }
